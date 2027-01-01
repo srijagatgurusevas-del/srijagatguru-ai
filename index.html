@@ -99,7 +99,53 @@ input[type=file]{display:none}
 <script>
 function goHome(){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.getElementById('home').style.display='grid';document.querySelector('.welcome').style.display='block'}
 document.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>{document.getElementById('home').style.display='none';document.querySelector('.welcome').style.display='none';document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.getElementById(b.dataset.panel).classList.add('active')}));
-function listenInto(id){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('இந்த உலாவியில் குரல் உள்ளீடு கிடைக்கவில்லை. Chrome-ல் திறந்து முயற்சிக்கவும்.');return}const r=new SR();r.lang='ta-IN';r.interimResults=false;r.onresult=e=>document.getElementById(id).value=e.results[0][0].transcript;r.onerror=()=>alert('குரல் பதிவு இயங்கவில்லை. மைக்ரோஃபோன் அனுமதியைச் சரிபார்க்கவும்.');r.start()}
+function listenInto(id) {
+  const SR = window.SpeechRecognition ||
+             window.webkitSpeechRecognition;
+
+  if (!SR) {
+    alert('இந்த உலாவியில் குரல் பதிவு வசதி இல்லை. Google Chrome பயன்படுத்தவும்.');
+    return;
+  }
+
+  const r = new SR();
+
+  r.lang = 'ta-IN';
+  r.interimResults = false;
+  r.continuous = false;
+  r.maxAlternatives = 1;
+
+  r.onstart = () => {
+    alert('கேட்கத் தொடங்கிவிட்டேன். இப்போது தமிழில் பேசுங்கள்.');
+  };
+
+  r.onresult = (e) => {
+    const text = e.results[0][0].transcript;
+    document.getElementById(id).value = text;
+  };
+
+  r.onerror = (e) => {
+    let msg = 'குரல் பதிவு பிழை: ' + e.error;
+
+    if (e.error === 'not-allowed') {
+      msg += '\nமைக்ரோஃபோன் அனுமதி மறுக்கப்பட்டுள்ளது.';
+    } else if (e.error === 'no-speech') {
+      msg += '\nஉங்கள் குரல் கேட்கப்படவில்லை. மீண்டும் பேசுங்கள்.';
+    } else if (e.error === 'network') {
+      msg += '\nஇணைய இணைப்பு அல்லது Google குரல் சேவையில் சிக்கல்.';
+    } else if (e.error === 'service-not-allowed') {
+      msg += '\nஉலாவியில் குரல் சேவை அனுமதிக்கப்படவில்லை.';
+    }
+
+    alert(msg);
+  };
+
+  try {
+    r.start();
+  } catch (err) {
+    alert('குரல் பதிவு தொடங்கவில்லை: ' + err.message);
+  }
+}
 document.getElementById('voiceBtn').onclick=()=>listenInto('chatText');
 function speak(t){if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ta-IN';speechSynthesis.speak(u)}}
 async function askAI(input,out,mode){
