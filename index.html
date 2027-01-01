@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#145c43">
+<meta name="description" content="ஸ்ரீ ஜெகத்குரு ஏஐ — அனைவருக்கும் எளிய தமிழ் AI உதவி">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ஸ்ரீ ஜெகத்குரு ஏஐ</title>
+<style>
+:root{--green:#145c43;--mint:#eaf5ef;--ink:#17352b;--muted:#60746a;--line:#dce9e1;--paper:#fbfdfb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,"Noto Sans Tamil",sans-serif}
+header{background:linear-gradient(135deg,#145c43,#23845f);color:white;padding:22px 18px 25px;border-radius:0 0 24px 24px}
+.brand{font-size:25px;font-weight:800}.tag{font-size:14px;opacity:.92;margin-top:4px}
+main{max-width:720px;margin:auto;padding:16px}
+.welcome{background:var(--mint);border-radius:18px;padding:16px;margin:0 0 16px}
+h2{font-size:19px;margin:0 0 8px}.hint{color:var(--muted);font-size:14px;line-height:1.5}
+.voice{width:100%;border:0;border-radius:16px;background:#fff;color:var(--green);padding:17px;font-size:19px;font-weight:750;box-shadow:0 2px 10px #174b3012}
+.voice small{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{background:white;border:1px solid var(--line);border-radius:15px;padding:15px 12px;text-align:left;min-height:112px;color:var(--ink);font:inherit;cursor:pointer}
+.tile .emoji{font-size:28px;display:block;margin-bottom:7px}.tile b{font-size:16px}.tile small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.panel{display:none;background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px}
+.panel.active{display:block}.back{border:0;background:var(--mint);padding:9px 13px;border-radius:10px;color:var(--green);font-weight:700}
+textarea,input{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}.action{background:var(--green);color:white;border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:700;cursor:pointer}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.secondary{background:var(--mint);color:var(--green)}
+.result{white-space:pre-wrap;line-height:1.7;background:#f6faf7;padding:13px;border-radius:12px;margin-top:12px}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 12px}
+label.upload{display:block;border:2px dashed #b7d3c2;border-radius:14px;padding:20px;text-align:center;color:var(--green);font-weight:650;cursor:pointer}
+input[type=file]{display:none}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="brand">ஸ்ரீ ஜெகத்குரு ஏஐ</div><div class="tag">அறிவும் உதவியும் அனைவருக்கும்</div></header>
+<main>
+<section class="welcome">
+<h2>வணக்கம்! உங்களுக்கு என்ன உதவி வேண்டும்?</h2>
+<div class="hint">எளிய தமிழில் கேளுங்கள். தட்டச்சு செய்ய சிரமமா? குரலில் பேசலாம்.</div>
+<button class="voice" id="voiceBtn">🎤 பேசத் தொடங்குங்கள்<small>உங்கள் கேள்வியைத் தமிழில் சொல்லுங்கள்</small></button>
+</section>
+<div class="grid" id="home">
+<button class="tile" data-panel="chat"><span class="emoji">💬</span><b>AI-யிடம் கேளுங்கள்</b><small>கேள்வி, விளக்கம், ஆலோசனை</small></button>
+<button class="tile" data-panel="medical"><span class="emoji">🏥</span><b>மருத்துவ அறிக்கை</b><small>லேப் ரிப்போர்ட் புரிந்துகொள்ள</small></button>
+<button class="tile" data-panel="poem"><span class="emoji">📖</span><b>தமிழ்ப் பாடல் பொருள்</b><small>சொல் பிரிப்பு, எளிய உரை</small></button>
+<button class="tile" data-panel="message"><span class="emoji">✍️</span><b>செய்தி எழுத உதவி</b><small>WhatsApp, கடிதம், வாழ்த்து</small></button>
+<button class="tile" data-panel="translate"><span class="emoji">🌐</span><b>மொழிபெயர்ப்பு</b><small>தமிழ் மற்றும் ஆங்கிலம்</small></button>
+<button class="tile" data-panel="safety"><span class="emoji">🛡️</span><b>மோசடி விழிப்புணர்வு</b><small>சந்தேகச் செய்திகளை அறிதல்</small></button>
+</div>
+
+<section class="panel" id="chat">
+<button class="back" onclick="goHome()">← முகப்புக்குச் செல்ல</button><h2 style="margin-top:14px">AI-யிடம் கேளுங்கள்</h2>
+<textarea id="chatText" placeholder="உங்கள் கேள்வியை இங்கே எழுதுங்கள் அல்லது மைக் அழுத்திப் பேசுங்கள்..."></textarea>
+<div class="actions"><button class="action" onclick="askAI('chatText','chatResult','chat')">விளக்கம் பெறுங்கள்</button><button class="action secondary" onclick="listenInto('chatText')">🎤 பேசுங்கள்</button></div>
+<div class="result" id="chatResult">உங்கள் கேள்விக்கான பதில் இங்கே தோன்றும்.</div>
+</section>
+
+<section class="panel" id="medical">
+<button class="back" onclick="goHome()">← முகப்புக்குச் செல்ல</button><h2 style="margin-top:14px">மருத்துவ அறிக்கை உதவி</h2>
+<div class="hint">லேப் ரிப்போர்ட் PDF அல்லது தெளிவான புகைப்படத்தைத் தேர்ந்தெடுக்கவும். இந்த பதிப்பில் மருத்துவ அறிக்கை AI பகுப்பாய்வு இன்னும் இணைக்கப்படவில்லை. தனிப்பட்ட மருத்துவ அறிக்கையை இப்போது பதிவேற்ற வேண்டாம்.</div>
+<label class="upload" for="reportFile">📎 அறிக்கையைத் தேர்ந்தெடுக்கவும்<input id="reportFile" type="file" accept="image/*,.pdf"></label>
+<div id="fileName" class="hint" style="margin-top:8px"></div>
+<textarea id="medicalQuestion" placeholder="உதாரணம்: இந்த அறிக்கையில் எந்த மதிப்புகளை மருத்துவரிடம் கேட்க வேண்டும்?"></textarea>
+<div class="actions"><button class="action" disabled style="opacity:.55;cursor:not-allowed">அடுத்த பதிப்பில் செயல்படும்</button></div>
+<div class="note"><b>மருத்துவப் பாதுகாப்பு:</b> AI விளக்கம் மருத்துவரின் நோயறிதலுக்கு மாற்றாகாது. மருந்தைத் தொடங்கவோ நிறுத்தவோ அல்லது அளவை மாற்றவோ இதன் அடிப்படையில் முடிவு செய்ய வேண்டாம். மருத்துவரிடம் ஆலோசிக்கவும். அவசர அறிகுறிகள் இருந்தால் உடனடி மருத்துவ உதவி பெறவும்.</div>
+</section>
+
+<section class="panel" id="poem">
+<button class="back" onclick="goHome()">← முகப்புக்குச் செல்ல</button><h2 style="margin-top:14px">தமிழ்ப் பாடல் – எளிய பிரிப்பு மற்றும் பொருள்</h2>
+<textarea id="poemText" placeholder="பாடல் அல்லது பாசுரத்தை இங்கே ஒட்டுங்கள்..."></textarea>
+<div class="actions"><button class="action" onclick="splitPoem()">சொற்களைப் பிரித்துக் காட்டு</button><button class="action secondary" onclick="listenInto('poemText')">🎤 பாடலைச் சொல்லுங்கள்</button></div>
+<div class="result" id="poemResult">பாடல் வரிகளை உள்ளிட்ட பிறகு, எளிதாகப் பாடுவதற்கான சொல் பிரிப்பு இங்கே வரும்.</div>
+<div class="note">குறிப்பு: இந்த ஆரம்ப மாதிரி சொற்களைப் பிரித்துக் காட்டும். சரிபார்க்கப்பட்ட பாடல் உரை மற்றும் பொருள் விளக்க AI இணைப்பு அடுத்த பதிப்பில் சேர்க்கப்படும். அசல் பாடல் வரிகள் மாற்றப்படக் கூடாது.</div>
+</section>
+
+<section class="panel" id="message">
+<button class="back" onclick="goHome()">← முகப்புக்குச் செல்ல</button><h2 style="margin-top:14px">செய்தி எழுத உதவி</h2>
+<textarea id="messageText" placeholder="எதற்காக செய்தி எழுத வேண்டும்? உதாரணம்: நண்பருக்கு பிறந்தநாள் வாழ்த்து..."></textarea>
+<div class="actions"><button class="action" onclick="askAI('messageText','messageResult','message')">செய்தி தயாரி</button></div><div class="result" id="messageResult"></div>
+</section>
+
+<section class="panel" id="translate">
+<button class="back" onclick="goHome()">← முகப்புக்குச் செல்ல</button><h2 style="margin-top:14px">மொழிபெயர்ப்பு</h2>
+<textarea id="translateText" placeholder="மொழிபெயர்க்க வேண்டிய உரையை உள்ளிடுங்கள்..."></textarea>
+<div class="actions"><button class="action" onclick="askAI('translateText','translateResult','translate')">மொழிபெயர்க்க</button></div><div class="result" id="translateResult"></div>
+</section>
+
+<section class="panel" id="safety">
+<button class="back" onclick="goHome()">← முகப்புக்குச் செல்ல</button><h2 style="margin-top:14px">மோசடி விழிப்புணர்வு</h2>
+<div class="hint">சந்தேகமான SMS அல்லது WhatsApp செய்தியை இங்கே ஒட்டுங்கள். OTP, PIN, கடவுச்சொல் அல்லது முழு வங்கி விவரங்களை ஒருபோதும் பகிர வேண்டாம்.</div>
+<textarea id="safetyText" placeholder="சந்தேகமான செய்தியை இங்கே ஒட்டுங்கள்..."></textarea>
+<div class="actions"><button class="action" onclick="askAI('safetyText','safetyResult','safety')">பாதுகாப்பு வழிகாட்டுதல்</button></div>
+<div class="result" id="safetyResult"></div>
+</section>
+</main>
+<footer>ஸ்ரீ ஜெகத் குரு சேவாஸ் – சமூகப் பயன்பாட்டிற்கான ஆரம்ப V1.0 மாதிரி</footer>
+<script>
+function goHome(){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.getElementById('home').style.display='grid';document.querySelector('.welcome').style.display='block'}
+document.querySelectorAll('.tile').forEach(b=>b.addEventListener('click',()=>{document.getElementById('home').style.display='none';document.querySelector('.welcome').style.display='none';document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.getElementById(b.dataset.panel).classList.add('active')}));
+function listenInto(id){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('இந்த உலாவியில் குரல் உள்ளீடு கிடைக்கவில்லை. Chrome-ல் திறந்து முயற்சிக்கவும்.');return}const r=new SR();r.lang='ta-IN';r.interimResults=false;r.onresult=e=>document.getElementById(id).value=e.results[0][0].transcript;r.onerror=()=>alert('குரல் பதிவு இயங்கவில்லை. மைக்ரோஃபோன் அனுமதியைச் சரிபார்க்கவும்.');r.start()}
+document.getElementById('voiceBtn').onclick=()=>listenInto('chatText');
+function speak(t){if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ta-IN';speechSynthesis.speak(u)}}
+async function askAI(input,out,mode){
+ const box=document.getElementById(input), result=document.getElementById(out), prompt=box.value.trim();
+ if(!prompt){alert('முதலில் உங்கள் கேள்வியை எழுதுங்கள் அல்லது பேசுங்கள்.');return}
+ result.textContent='பதில் தயாராகிறது. சிறிது நேரம் காத்திருக்கவும்...';
+ try{
+  const response=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:prompt,mode})});
+  const data=await response.json().catch(()=>({error:'சேவையகத்திலிருந்து சரியான பதில் கிடைக்கவில்லை.'}));
+  if(!response.ok) throw new Error(data.error||'தற்காலிகப் பிழை. மீண்டும் முயற்சிக்கவும்.');
+  result.textContent=data.reply||'பதில் கிடைக்கவில்லை.';
+  speak(result.textContent);
+ }catch(err){result.textContent='இப்போது பதில் பெற முடியவில்லை. '+err.message+'\\n\\nஇணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.'}
+}
+async function splitPoem(){const v=document.getElementById('poemText').value.trim();if(!v){alert('முதலில் பாடல் வரிகளை உள்ளிடுங்கள்.');return}const out=document.getElementById('poemResult');out.textContent='பாடல் பிரிப்பும் பொருளும் தயாராகின்றன...';try{const response=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:v,mode:'poem'})});const data=await response.json();if(!response.ok)throw new Error(data.error||'சேவைப் பிழை');out.textContent=data.reply||'பதில் கிடைக்கவில்லை.';speak(out.textContent)}catch(err){out.textContent='இப்போது செயல்படுத்த முடியவில்லை. '+err.message}}
+document.getElementById('reportFile').addEventListener('change',e=>{document.getElementById('fileName').textContent=e.target.files[0]?'தேர்ந்தெடுக்கப்பட்டது: '+e.target.files[0].name:''});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
